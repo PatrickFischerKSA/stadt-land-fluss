@@ -9,3 +9,13 @@ Pro Partie werden 3, 5 oder 10 verschiedene Buchstaben aus einem Vorrat von 16 g
 ## Wörter ergänzen
 
 In words.js steht pro Buchstabe eine Zeile. Die sechs Kategorien sind durch | getrennt. Innerhalb einer Kategorie trennen Leerzeichen die Begriffe. Unterstriche stehen für Leerzeichen innerhalb einer Antwort. Unbekannte Antworten mit passendem Anfang können für die aktuelle Runde anerkannt werden.
+
+## Online spielen
+
+Die Spielleitung wählt Runden und Zeit, klickt auf „Online spielen“, gibt einen Spitznamen ein und erstellt einen Raum. Alle anderen öffnen dieselbe Seite und treten mit einem anderen Spitznamen und dem sechsstelligen Code bei. Die Spielleitung startet und prüft die Wertung. Nach der Abgabe aller Teilnehmenden erscheint die Auswertung. Die Runde beginnt bei Empfang des Startsignals. Die Spielleitung wartet nach Zeitablauf maximal acht Sekunden auf verspätete Übermittlungen.
+
+Die direkte WebRTC-Verbindung nutzt PeerJS 1.5.5 und dessen öffentlichen Vermittlungsdienst. Netzwerkadressen können für die Gegenstellen sichtbar sein. Nur mit vertrauten Personen spielen. Manche Netzwerke blockieren direkte Verbindungen. Bei Verbindungsabbruch während der Partie ist ein Neustart nötig.
+
+## Musik
+
+Über ♫ kann auf jedem Gerät eine eigene Aufnahme ausgewählt werden. Die Datei wird im Browser in IndexedDB gespeichert und beim Start in Schleife abgespielt. Sie wird weder ins Repository hochgeladen noch an andere Spielende übertragen.

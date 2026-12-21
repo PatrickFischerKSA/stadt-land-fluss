@@ -52,3 +52,11 @@ html{background:#fbf7e9}
 body{background-repeat:no-repeat}
 @media(min-width:761px){.setup{margin-top:max(-8vw,-120px)}}
 @media(max-width:365px){h1{font-size:10vw}.options button{font-size:.81rem}}
+#online{margin-top:12px;color:#19594d}
+#music{min-width:38px}
+audio{max-width:100%}
+#roomcode{font-size:2rem;letter-spacing:.12em}
+#players{overflow-wrap:anywhere}
+#game .card p{overflow-wrap:anywhere}
+#game .card .bar{border-bottom:1px solid #ddd;padding:8px 0;overflow-wrap:anywhere}
+#game .card .bar span{max-width:65%}

@@ -3,7 +3,7 @@
 <title>Stadt Land Fluss</title>
 <link rel="stylesheet" href="style.css">
 <body>
-<header><strong id="record">☆ Bestwert · 0</strong><button id="help">ⓘ &nbsp; Spielregeln</button></header>
+<header><strong id="record">☆ Bestwert · 0</strong><button id="music" aria-label="Musik">♫</button><button id="help">ⓘ &nbsp; Spielregeln</button></header>
 <main>
 <section id="home">
 <h1>Stadt <i>·</i> Land <i>·</i> Fluss</h1>
@@ -14,6 +14,7 @@
 <div class="row">Runden<div class="options" id="rounds"><button>3</button><button aria-pressed="true">5</button><button>10</button></div></div>
 <div class="row">Zeit pro Runde<div class="options" id="time"><button>30 s</button><button aria-pressed="true">60 s</button><button>90 s</button></div></div>
 <button class="primary" id="start">Spiel starten &nbsp; →</button>
+<button id="online">Online spielen · 2–8 Personen</button>
 </div>
 </section>
 <section id="game" hidden></section>
@@ -21,6 +22,7 @@
 <dialog><h2>Spielregeln</h2><p>Pro Runde wird ein neuer Buchstabe gezogen. Finde für jede Kategorie ein Wort mit diesem Anfangsbuchstaben. Mit Enter springst du zum nächsten Feld.</p>
 <p>Bei «Stopp» oder nach Ablauf der Zeit wird gewertet. Ein Treffer bringt 10 Punkte. Im Duell gibt es für dieselbe Antwort je 5 Punkte, für die einzige richtige Antwort einer Kategorie 20 Punkte.</p>
 <p>Das Wörterverzeichnis ist begrenzt. Passende unbekannte Wörter kannst du vor der nächsten Runde selbst anerkennen. Umlaute zählen auch als Grundbuchstaben. Dein Bestwert gilt für den gewählten Modus, die Zeit und die Rundenzahl.</p>
-<p>Die Uhr läuft bei geöffneten Regeln weiter.</p><form method="dialog"><button class="primary">Verstanden</button></form></dialog>
-<script src="words.js"></script><script src="game.js"></script>
+<p>Online legen 2–8 Personen gleichzeitig los. Wer früh abgibt, wartet auf die anderen. Die Spielleitung entscheidet über strittige Antworten. Die Duellregeln gelten auch online.</p><p>Die Uhr läuft bei geöffneten Regeln weiter.</p><form method="dialog"><button class="primary">Verstanden</button></form></dialog>
+<dialog id="sound"><h2>♫ White Christmas</h2><p>Wähle deine Aufnahme. Sie bleibt in diesem Browser und läuft beim Spielen in Endlosschleife.</p><input type="file" accept="audio/*" id="file"><p id="track"></p><audio loop controls></audio><button id="removeTrack" hidden>Aufnahme entfernen</button><form method="dialog"><button class="primary">Schliessen</button></form></dialog>
+<script src="words.js"></script><script src="game.js"></script><script src="peerjs.min.js"></script><script src="online.js"></script><script src="music.js"></script>
 </body></html>

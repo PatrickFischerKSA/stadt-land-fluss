@@ -39,11 +39,11 @@ function reset(){
 function score(a,b){
   return 'Du · '+a+(duel?' &nbsp; Computer · '+b:' Punkte')
 }
-function play(){
-  const [list] = deck.splice(Math.floor(Math.random()*deck.length),1)
+function play(shared,submit,leave){
+  const [list] = shared ? [shared] : deck.splice(Math.floor(Math.random()*deck.length),1)
   const letter = list[0][0][0]
   round++
-  game.innerHTML = `<div class="bar"><span>Runde ${round} / ${rounds}</span><span>${score(total,rival)}</span></div>
+  game.innerHTML = `<div class="bar"><span>Runde ${round} / ${rounds}</span><span>${shared?"Online":score(total,rival)}</span></div>
   <div class="card"><b class="letter">${letter}</b><strong id="clock"></strong>
   <progress max="${seconds}"></progress>
   <div class="grid">${categories.map(name=>`<label>${name}<input maxlength="60" autocomplete="off" spellcheck="false" placeholder="${letter}…" enterkeyhint="next"></label>`).join('')}</div>
@@ -55,7 +55,7 @@ function play(){
     if(done) return
     done = true
     clearInterval(timer)
-    review(list,letter,fields.map(f=>f.value.trim()))
+    ;(submit || review)(list,letter,fields.map(f=>f.value.trim()))
   }
   function tick(){
     const left = Math.max(0,(end-Date.now())/1000)
@@ -74,7 +74,7 @@ function play(){
     }
   })
   $('#stop').onclick = finish
-  $('#quit').onclick = () => {if(confirm('Partie wirklich abbrechen?')) reset()}
+  $('#quit').onclick = () => {if(confirm('Partie wirklich abbrechen?')) (leave || reset)()}
   timer = setInterval(tick,100)
   tick()
   scrollTo(0,0)
