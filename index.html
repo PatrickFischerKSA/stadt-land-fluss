@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stadt Land Fluss</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><strong id="record">☆ Bestwert · 0</strong><button id="help">ⓘ &nbsp; Spielregeln</button></header>
+<main>
+<section id="home">
+<h1>Stadt <i>·</i> Land <i>·</i> Fluss</h1>
+<p>Ein Buchstabe, sechs Kategorien. Wie viele schaffst du?</p>
+<div class="scene"></div>
+<div class="card setup">
+<div class="options" id="mode" role="group" aria-label="Spielmodus"><button aria-pressed="true">Solo</button><button>Gegen Computer</button></div>
+<div class="row">Runden<div class="options" id="rounds"><button>3</button><button aria-pressed="true">5</button><button>10</button></div></div>
+<div class="row">Zeit pro Runde<div class="options" id="time"><button>30 s</button><button aria-pressed="true">60 s</button><button>90 s</button></div></div>
+<button class="primary" id="start">Spiel starten &nbsp; →</button>
+</div>
+</section>
+<section id="game" hidden></section>
+</main>
+<dialog><h2>Spielregeln</h2><p>Pro Runde wird ein neuer Buchstabe gezogen. Finde für jede Kategorie ein Wort mit diesem Anfangsbuchstaben. Mit Enter springst du zum nächsten Feld.</p>
+<p>Bei «Stopp» oder nach Ablauf der Zeit wird gewertet. Ein Treffer bringt 10 Punkte. Im Duell gibt es für dieselbe Antwort je 5 Punkte, für die einzige richtige Antwort einer Kategorie 20 Punkte.</p>
+<p>Das Wörterverzeichnis ist begrenzt. Passende unbekannte Wörter kannst du vor der nächsten Runde selbst anerkennen. Umlaute zählen auch als Grundbuchstaben. Dein Bestwert gilt für den gewählten Modus, die Zeit und die Rundenzahl.</p>
+<p>Die Uhr läuft bei geöffneten Regeln weiter.</p><form method="dialog"><button class="primary">Verstanden</button></form></dialog>
+<script src="words.js"></script><script src="game.js"></script>
+</body></html>
