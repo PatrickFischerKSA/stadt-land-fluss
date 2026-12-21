@@ -1,9 +1,11 @@
 const audio = $('audio')
+const defaultSong=audio.src
+const defaultTitle=$('#track').textContent
 audio.volume=.25
 let musicDB
 function loadMusic(file){
   $("#removeTrack").hidden=false
-  if(audio.src) URL.revokeObjectURL(audio.src)
+  if(audio.src!==defaultSong) URL.revokeObjectURL(audio.src)
   audio.src=URL.createObjectURL(file)
   $('#track').textContent=file.name
 }
@@ -30,16 +32,17 @@ try{
   request.onsuccess=()=>{
     musicDB=request.result
     const read=musicDB.transaction('music').objectStore('music').get('track')
-    read.onsuccess=()=>{if(read.result&&!audio.src) loadMusic(read.result)}
+    read.onsuccess=()=>{if(read.result && audio.src===defaultSong && audio.paused) loadMusic(read.result)}
   }
 }catch{}
 $('#removeTrack').onclick=()=>{
   audio.pause()
   URL.revokeObjectURL(audio.src)
-  audio.removeAttribute('src')
+  audio.src=defaultSong
   audio.load()
   $('#file').value=''
-  $('#track').textContent=''
+  $('#track').textContent=defaultTitle
+  soundtrack()
   $('#removeTrack').hidden=true
   musicDB?.transaction('music','readwrite').objectStore('music').delete('track')
 }
