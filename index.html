@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stadt Land Fluss</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=winter1">
 <body>
-<header><strong id="record">☆ Bestwert · 0</strong><button id="music" aria-label="Musik">♫</button><button id="help">ⓘ &nbsp; Spielregeln</button></header>
+<div class="winter" aria-hidden="true"></div><canvas id="flakes" aria-hidden="true"></canvas>
+<script defer src="snow.js"></script>
+<header><strong id="record">☆ Bestwert · 0</strong><button id="snow" aria-label="Schneefall" title="Schneefall ein- oder ausschalten">❄</button><button id="music" aria-label="Musik">♫</button><button id="help">ⓘ &nbsp; Spielregeln</button></header>
 <main>
 <section id="home">
 <h1>Stadt <i>·</i> Land <i>·</i> Fluss</h1>
 <p>Ein Buchstabe, sechs Kategorien. Wie viele schaffst du?</p>
-<div class="scene"></div>
+
 <div class="card setup">
 <div class="options" id="mode" role="group" aria-label="Spielmodus"><button aria-pressed="true">Solo</button><button>Gegen Computer</button></div>
 <div class="row">Runden<div class="options" id="rounds"><button>3</button><button aria-pressed="true">5</button><button>10</button></div></div>
