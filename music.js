@@ -13,8 +13,18 @@ function soundtrack(){
   if(audio.src && audio.paused && !audio.muted) audio.play().catch(()=>$('#track').textContent='Drücke auf Wiedergabe.')
 }
 $('#music').onclick=()=>$('#sound').showModal()
-$('#start').addEventListener('click',soundtrack)
-$('#online').addEventListener('click',soundtrack)
+// Retry only until the first playback. Later pauses belong to the player.
+const gestures=new AbortController()
+function begin(){
+  if(!gestures.signal.aborted && audio.paused) audio.play().catch(()=>{})
+}
+audio.addEventListener('play',()=>gestures.abort(),{once:true})
+for(const event of ['click','keydown','touchend']){
+  document.addEventListener(event,e=>{
+    if(e.target!==audio) begin()
+  },{capture:true,signal:gestures.signal})
+}
+setTimeout(begin,350)
 $('#file').onchange=()=>{
   const file=$('#file').files[0]
   if(!file) return
@@ -32,7 +42,10 @@ try{
   request.onsuccess=()=>{
     musicDB=request.result
     const read=musicDB.transaction('music').objectStore('music').get('track')
-    read.onsuccess=()=>{if(read.result && audio.src===defaultSong && audio.paused) loadMusic(read.result)}
+    read.onsuccess=()=>{
+      if(read.result && audio.src===defaultSong && !gestures.signal.aborted) loadMusic(read.result)
+      begin()
+    }
   }
 }catch{}
 $('#removeTrack').onclick=()=>{

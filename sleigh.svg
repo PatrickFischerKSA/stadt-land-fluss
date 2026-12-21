@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 104">
+<defs>
+<radialGradient id="red"><stop stop-color="#ff6555"/><stop offset="1" stop-color="#ff4028" stop-opacity="0"/></radialGradient>
+<g id="deer" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#713f32" stroke-width="5" fill="none">
+<path d="M17 39L5 53 -9 56M41 40L50 56 63 58"><animateTransform attributeName="transform" type="rotate" values="-16 30 39;17 30 39;-16 30 39" dur=".75s" repeatCount="indefinite"/></path>
+</g>
+<path fill="#fff1d2" d="M16 33Q-2 36 0 23L19 29Z"/>
+<path fill="#b66c3c" d="M9 37Q6 25 24 25H41L53 9 63 14 54 36Q51 48 29 46T9 37"/>
+<path fill="#ffe0b4" d="M25 42Q49 44 58 20L62 21Q56 53 25 42"/>
+<path stroke="#da9054" stroke-width="6" fill="none" d="M18 38L9 49 1 64M42 38L57 46 73 42"><animateTransform attributeName="transform" type="rotate" values="14 30 39;-14 30 39;14 30 39" dur=".75s" repeatCount="indefinite"/></path>
+<path stroke="#ffd797" stroke-width="3.3" fill="none" d="M56 12Q39 5 36-8M43 3L31 0M50 7L47-7M56 9L58-7M58 1L65-6"/>
+<path fill="#d99457" d="M54 16Q34 11 41 7L54 9Q65 2 70 12L82 15Q81 26 60 22Z"/>
+<circle cx="64" cy="12" r="2.2" fill="#241b29"/><circle cx="81" cy="16" r="3" fill="#302332"/>
+<path stroke="#cf1f39" stroke-width="5" d="M46 19L59 28"/><circle fill="#ffe16a" cx="56" cy="30" r="4"/>
+</g>
+<path id="spark" fill="#ffe9a0" d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z"/>
+</defs>
+<g fill="none" stroke="#ffdb83" stroke-width="2">
+<path d="M129 51Q180 92 246 52Q300 83 365 44M131 52Q191 104 249 54Q308 92 365 46"/>
+<path stroke-width="4" d="M59 96H153Q176 96 175 79Q173 71 166 79M83 83L79 96M141 83L145 96"/>
+</g>
+<path fill="#ab633a" d="M69 68Q48 38 83 31L72 18 99 23 90 32Q115 43 102 67Z"/>
+<path fill="#cf2137" d="M93 70Q90 34 115 31L132 44 138 66Z"/>
+<path stroke="#f04542" stroke-width="12" d="M113 44L126 57 143 49" fill="none" stroke-linejoin="round"/>
+<circle cx="143" cy="49" r="6" fill="#fff3d7"/>
+<circle cx="117" cy="25" r="14" fill="#ffba83"/>
+<path fill="#fffbed" d="M103 21Q105 32 129 29L135 28Q140 51 122 52Q97 42 103 21"/>
+<circle cx="123" cy="23" r="2"/><circle cx="131" cy="27" r="4" fill="#ff9474"/>
+<path fill="#ef3041" d="M79 16Q109-12 128 15L102 23 101 12Z"/>
+<path stroke="#fffbed" stroke-width="8" stroke-linecap="round" d="M101 22L128 15"/><circle cx="80" cy="16" r="6" fill="#fffbed"/>
+<path fill="#bc1935" stroke="#ffd36e" stroke-width="3.5" d="M54 50Q103 81 163 57L151 86H84Q70 84 54 50Z"/>
+<use xlink:href="#spark" x="113" y="76"/>
+<use xlink:href="#deer" x="193" y="27"/><use xlink:href="#deer" x="309" y="18"/>
+<circle cx="390" cy="34" r="15" fill="url(#red)"/><circle cx="390" cy="34" r="4.5" fill="#ff493c"/>
+<g><animate attributeName="opacity" values=".35;1;.35" dur="1.2s" repeatCount="indefinite"/>
+<use xlink:href="#spark" x="41" y="76"/><use xlink:href="#spark" x="13" y="89"/><use xlink:href="#spark" x="26" y="58"/></g>
+</svg>

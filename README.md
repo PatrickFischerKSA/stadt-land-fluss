@@ -18,4 +18,4 @@ Die direkte WebRTC-Verbindung nutzt PeerJS 1.5.5 und dessen öffentlichen Vermit
 
 ## Musik
 
-„White Christmas“ von Bing Crosby startet bei „Spiel starten“ oder „Online spielen“ in Endlosschleife. Über ♫ lässt sich die Musik pausieren oder leiser stellen. Optional kann auf jedem Gerät eine eigene Aufnahme ausgewählt werden. Die eigene Aufnahme wird im Browser in IndexedDB gespeichert und beim Start in Schleife abgespielt. Sie wird weder ins Repository hochgeladen noch an andere Spielende übertragen.
+„White Christmas“ von Bing Crosby startet beim Öffnen in Endlosschleife. Wenn der Browser dies blockiert, startet die Musik bei der ersten Interaktion. Über ♫ lässt sich die Musik pausieren oder leiser stellen. Optional kann auf jedem Gerät eine eigene Aufnahme ausgewählt werden. Die eigene Aufnahme wird im Browser in IndexedDB gespeichert und beim Start in Schleife abgespielt. Sie wird weder ins Repository hochgeladen noch an andere Spielende übertragen.

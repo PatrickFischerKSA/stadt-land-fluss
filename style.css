@@ -94,3 +94,11 @@ body{--top:clamp(157px,25vw,185px);--land:43vw}
   #game:not([hidden]){margin-top:min(28vw,145px)}
 }
 @media(max-width:365px){#online{font-size:.9rem}}
+.sky{position:absolute;inset:0 0 auto;height:100px;overflow:hidden;pointer-events:none}
+#sleigh{position:absolute;right:100%;top:20px;width:clamp(175px,20vw,265px);filter:drop-shadow(0 2px 3px #06142b66)}
+@media(max-width:760px){
+  .sky{top:158px}
+  body:has(#game:not([hidden])) .sky{top:63px}
+  #sleigh{top:12px;width:clamp(148px,40vw,185px)}
+}
+@media(prefers-reduced-motion:reduce){.sky{display:none}}
