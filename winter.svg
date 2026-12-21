@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 540">
+<svg id="sparkle" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 540">
 <defs>
 <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#6d80b1"/><stop offset="1" stop-color="#344d80"/></linearGradient>
 <linearGradient id="ice" x2=".1" y2="1"><stop stop-color="#86cee0"/><stop offset="1" stop-color="#5681b6"/></linearGradient>
@@ -25,12 +25,25 @@
 <use xlink:href="#window" x="-47" y="-26"/><use xlink:href="#window" x="-5" y="-26"/><use xlink:href="#window" x="30" y="-26"/><use xlink:href="#window" x="56" y="-26"/><use xlink:href="#window" transform="translate(-26 -58) scale(.75)"/>
 <path d="M48-112c-19-15 19-20 2-41" fill="none" stroke="#fff" stroke-width="7" opacity=".3" stroke-linecap="round"/>
 </g>
-<g id="bulb"><circle r="11" fill="url(#glow)"/><circle r="3" fill="#fff2a1"/></g>
-<g id="lights"><use xlink:href="#bulb" x="-24"/><use xlink:href="#bulb" x="-12" y="5"/><use xlink:href="#bulb" y="7"/><use xlink:href="#bulb" x="12" y="5"/><use xlink:href="#bulb" x="24"/></g>
-<g id="pine">
-<use xlink:href="#fir"/><use xlink:href="#star" transform="translate(0 -119) scale(.72)"/>
-<use xlink:href="#lights" transform="translate(0 -81) scale(.58)"/><use xlink:href="#lights" transform="translate(0 -57) scale(.83)"/><use xlink:href="#lights" y="-33"/>
-<g fill="#cc3044"><circle cx="-4" cy="-67" r="3.5"/><circle cx="12" cy="-41" r="4"/><circle cx="-16" cy="-43" r="4"/></g>
+<style>
+  @keyframes shimmer {
+    0%, 100% { opacity: .22; transform: scale(.68) }
+    50% { opacity: .95; transform: scale(.96) }
+  }
+  .shine { opacity: .55 }
+  @media (prefers-reduced-motion: no-preference) {
+    #sparkle:target .shine { animation: shimmer var(--period) ease-in-out var(--delay) infinite }
+  }
+</style>
+<radialGradient id="amber">
+  <stop stop-color="#fffad2"/>
+  <stop offset=".38" stop-color="#ffbd36" stop-opacity=".8"/>
+  <stop offset="1" stop-color="#ffae25" stop-opacity="0"/>
+</radialGradient>
+<g id="gleam">
+  <circle r="11" fill="url(#amber)"/>
+  <path fill="#fffde7" d="M0-8L1.4-1.4 7 0 1.4 1.4 0 8-1.4 1.4-7 0-1.4-1.4Z"/>
+  <circle r="3" fill="#fffde1"/>
 </g>
 </defs>
 <circle cx="1228" cy="58" r="75" fill="url(#glow)"/><circle cx="1228" cy="58" r="39" fill="#fff3cf"/>
@@ -58,7 +71,77 @@
 <path fill="#eff7ff" d="M0 322q176-24 554 40L416 540H0ZM1440 288q-184 4-476 78L790 540h650Z"/>
 <use xlink:href="#grove" transform="translate(47 386) scale(1.6)"/><use xlink:href="#grove" transform="translate(1402 369) scale(1.65)"/>
 <use xlink:href="#house" transform="translate(308 386) scale(1.08)"/>
-<use xlink:href="#pine" transform="translate(1194 389) scale(2.12)"/>
+<g transform="translate(1194 389) scale(2.12)">
+<use xlink:href="#fir"/><use xlink:href="#star" transform="translate(0 -119) scale(.72)"/>
+<g transform="translate(0 -81) scale(0.58)">
+  <g transform="translate(-24 0)" style="--period:3.2s;--delay:-0.00s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(-12 5)" style="--period:3.9s;--delay:-1.61s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(0 7)" style="--period:4.6s;--delay:-3.22s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(12 5)" style="--period:3.6s;--delay:-0.83s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(24 0)" style="--period:4.3s;--delay:-2.44s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+</g>
+<g transform="translate(0 -57) scale(0.83)">
+  <g transform="translate(-24 0)" style="--period:3.3s;--delay:-0.05s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(-12 5)" style="--period:4.0s;--delay:-1.66s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(0 7)" style="--period:4.7s;--delay:-3.27s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(12 5)" style="--period:3.7s;--delay:-0.88s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(24 0)" style="--period:4.4s;--delay:-2.49s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+</g>
+<g transform="translate(0 -33) scale(1)">
+  <g transform="translate(-24 0)" style="--period:3.4s;--delay:-0.10s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(-12 5)" style="--period:4.1s;--delay:-1.71s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(0 7)" style="--period:4.8s;--delay:-3.32s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(12 5)" style="--period:3.8s;--delay:-0.93s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+  <g transform="translate(24 0)" style="--period:4.5s;--delay:-2.54s">
+    <circle r="3" fill="#ffbd44"/><circle r="2" fill="#fff6ba"/>
+    <g class="shine"><use xlink:href="#gleam"/></g>
+  </g>
+</g>
+<g fill="#cc3044"><circle cx="-4" cy="-67" r="3.5"/><circle cx="12" cy="-41" r="4"/><circle cx="-16" cy="-43" r="4"/></g>
+</g>
+
 <use xlink:href="#fir" transform="translate(129 404) scale(1.25)"/>
 <path fill="#ccdef1" d="M0 379Q186 374 459 443T884 432Q1220 335 1440 371V540H0Z"/>
 <path fill="#eaf3fb" d="M0 424Q232 362 559 463T1074 450Q1300 375 1440 420V540H0Z"/>

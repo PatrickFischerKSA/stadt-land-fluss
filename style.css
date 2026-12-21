@@ -54,7 +54,7 @@ audio{max-width:100%}
 #game .card .bar span{max-width:65%}
 body{margin:0;min-height:100vh;--top:clamp(104px,9vw,175px);--land:clamp(340px,37.5vw,790px);background:linear-gradient(#0b203e,#244878 38%,#b184a7 59%,#ffcea9 71%,#eaf3fb 80%) top/100% calc(var(--top) + var(--land)) no-repeat}
 .winter,#flakes{position:absolute;inset:0;pointer-events:none;width:100%;height:calc(var(--land) + var(--top))}
-.winter{background:url(winter.svg) center bottom/100% 100% no-repeat;top:var(--top);height:var(--land)}
+.winter{background:url(winter.svg?v=lights1) center bottom/100% 100% no-repeat;top:var(--top);height:var(--land)}
 #flakes{position:fixed;height:100vh}
 header,main{position:relative}
 header{gap:10px;color:#fff9e9}
@@ -102,3 +102,6 @@ body{--top:clamp(157px,25vw,185px);--land:43vw}
   #sleigh{top:12px;width:clamp(148px,40vw,185px)}
 }
 @media(prefers-reduced-motion:reduce){.sky{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .winter{background-image:url(winter.svg?v=lights1#sparkle)}
+}
