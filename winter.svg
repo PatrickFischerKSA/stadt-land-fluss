@@ -23,15 +23,37 @@
 <path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M-66-53l39-45H46l34 40M-27-98L9-55h70M43-102h14"/>
 <path fill="#27324a" d="M-34 0v-29q8-7 16 0V0"/>
 <use xlink:href="#window" x="-47" y="-26"/><use xlink:href="#window" x="-5" y="-26"/><use xlink:href="#window" x="30" y="-26"/><use xlink:href="#window" x="56" y="-26"/><use xlink:href="#window" transform="translate(-26 -58) scale(.75)"/>
-<path d="M48-112c-19-15 19-20 2-41" fill="none" stroke="#fff" stroke-width="7" opacity=".3" stroke-linecap="round"/>
 </g>
+<radialGradient id="mist">
+  <stop stop-color="#fffaf3" stop-opacity=".88"/>
+  <stop offset=".52" stop-color="#edf5ff" stop-opacity=".56"/>
+  <stop offset="1" stop-color="#edf5ff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="wisp" x2="0" y2="1">
+  <stop stop-color="#eef5ff" stop-opacity="0"/>
+  <stop offset="1" stop-color="#fffaf6" stop-opacity=".34"/>
+</linearGradient>
+<path id="plume" d="M-3 0 C-10-16 10-18 1-34 Q-6-46 8-65 L29-65 Q7-50 15-36 C23-17 1-14 3 0Z" fill="url(#wisp)"/>
 <style>
+  @keyframes rise {
+    0%   { transform: translate(0,0) scale(.32); opacity: 0 }
+    10%  { transform: translate(-1px,-7px) scale(.52); opacity: .52 }
+    32%  { transform: translate(6px,-23px) scale(.85); opacity: .42 }
+    56%  { transform: translate(3px,-40px) scale(1.2); opacity: .30 }
+    78%  { transform: translate(14px,-57px) scale(1.56); opacity: .16 }
+    100% { transform: translate(33px,-74px) scale(2); opacity: 0 }
+  }
+  .smoke ellipse { opacity: 0; fill: url(#mist); rx: 11px; ry: 14px }
   @keyframes shimmer {
     0%, 100% { opacity: .22; transform: scale(.68) }
     50% { opacity: .95; transform: scale(.96) }
   }
   .shine { opacity: .55 }
   @media (prefers-reduced-motion: no-preference) {
+    #sparkle:target .smoke ellipse {
+      animation: rise var(--speed) linear infinite;
+      animation-delay: calc(var(--offset) - var(--speed) * var(--phase) / 6);
+    }
     #sparkle:target .shine { animation: shimmer var(--period) ease-in-out var(--delay) infinite }
   }
 </style>
@@ -66,11 +88,46 @@
 <path stroke="#57333d" stroke-width="2" d="M24-95v9l7 3"/>
 <use xlink:href="#window" x="24" y="-42"/><use xlink:href="#window" x="68" y="-19"/><use xlink:href="#window" x="96" y="-19"/>
 </g>
-<use xlink:href="#house" x="137" y="328"/><use xlink:href="#house" transform="translate(385 313) scale(.78)"/>
-<use xlink:href="#house" transform="translate(1112 306) scale(.85)"/><use xlink:href="#house" x="1303" y="313"/>
+<g transform="translate(137 328)">
+  <g class="smoke" transform="translate(50 -106)" style="--speed:6.8s;--offset:-0.80s">
+    <use xlink:href="#plume"/>
+    <ellipse style="--phase:0"/><ellipse style="--phase:1"/><ellipse style="--phase:2"/><ellipse style="--phase:3"/><ellipse style="--phase:4"/><ellipse style="--phase:5"/>
+  </g>
+  <use xlink:href="#house"/>
+</g>
+<g transform="translate(385 313) scale(.78)">
+  <g class="smoke" transform="translate(50 -106)" style="--speed:7.3s;--offset:-0.30s">
+    <use xlink:href="#plume"/>
+    <ellipse style="--phase:0"/><ellipse style="--phase:1"/><ellipse style="--phase:2"/><ellipse style="--phase:3"/><ellipse style="--phase:4"/><ellipse style="--phase:5"/>
+  </g>
+  <use xlink:href="#house"/>
+</g>
+
+<g transform="translate(1112 306) scale(.85)">
+  <g class="smoke" transform="translate(50 -106)" style="--speed:6.4s;--offset:-0.40s">
+    <use xlink:href="#plume"/>
+    <ellipse style="--phase:0"/><ellipse style="--phase:1"/><ellipse style="--phase:2"/><ellipse style="--phase:3"/><ellipse style="--phase:4"/><ellipse style="--phase:5"/>
+  </g>
+  <use xlink:href="#house"/>
+</g>
+<g transform="translate(1303 313)">
+  <g class="smoke" transform="translate(50 -106)" style="--speed:7.5s;--offset:-0.50s">
+    <use xlink:href="#plume"/>
+    <ellipse style="--phase:0"/><ellipse style="--phase:1"/><ellipse style="--phase:2"/><ellipse style="--phase:3"/><ellipse style="--phase:4"/><ellipse style="--phase:5"/>
+  </g>
+  <use xlink:href="#house"/>
+</g>
+
 <path fill="#eff7ff" d="M0 322q176-24 554 40L416 540H0ZM1440 288q-184 4-476 78L790 540h650Z"/>
 <use xlink:href="#grove" transform="translate(47 386) scale(1.6)"/><use xlink:href="#grove" transform="translate(1402 369) scale(1.65)"/>
-<use xlink:href="#house" transform="translate(308 386) scale(1.08)"/>
+<g transform="translate(308 386) scale(1.08)">
+  <g class="smoke" transform="translate(50 -106)" style="--speed:7s;--offset:-0.00s">
+    <use xlink:href="#plume"/>
+    <ellipse style="--phase:0"/><ellipse style="--phase:1"/><ellipse style="--phase:2"/><ellipse style="--phase:3"/><ellipse style="--phase:4"/><ellipse style="--phase:5"/>
+  </g>
+  <use xlink:href="#house"/>
+</g>
+
 <g transform="translate(1194 389) scale(2.12)">
 <use xlink:href="#fir"/><use xlink:href="#star" transform="translate(0 -119) scale(.72)"/>
 <g transform="translate(0 -81) scale(0.58)">
